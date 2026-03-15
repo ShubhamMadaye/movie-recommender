@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="CineAI - AI-powered movie recommendation system using machine learning to find your perfect film."/>
+  <title>CineAI – Movie Recommender</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <!-- Animated background -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ── HEADER ── -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🎬</span>
+        <span class="logo-text">Cine<span class="logo-accent">AI</span></span>
+      </div>
+      <nav class="nav-links">
+        <a href="#popular" class="nav-link">Popular</a>
+        <a href="#recommendations" class="nav-link">Discover</a>
+        <span class="badge">ML Powered</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">AI-Powered Recommendations</div>
+      <h1 class="hero-title">
+        Find Your Next<br/>
+        <span class="gradient-text">Favorite Film</span>
+      </h1>
+      <p class="hero-subtitle">
+        Our ML engine analyzes genres, cast, directors & themes to find movies you'll love.
+      </p>
+
+      <!-- Search Bar -->
+      <div class="search-container" id="search-container">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="Search a movie (e.g. Inception, The Matrix...)"
+            autocomplete="off"
+          />
+          <button class="search-btn" id="search-btn" onclick="handleSearch()">Search</button>
+        </div>
+        <!-- Autocomplete dropdown -->
+        <ul class="autocomplete-list" id="autocomplete-list"></ul>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num" id="stat-movies">75</span>
+          <span class="stat-label">Movies</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">TF-IDF</span>
+          <span class="stat-label">Algorithm</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">Cosine</span>
+          <span class="stat-label">Similarity</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RECOMMENDATIONS SECTION ── -->
+  <section class="section" id="recommendations" style="display:none;">
+    <div class="section-header">
+      <h2 class="section-title">
+        <span class="gradient-text">Recommendations</span> for
+        <span id="rec-movie-name" class="highlight-name"></span>
+      </h2>
+      <p class="section-sub">Because you're interested in this movie, you might also like:</p>
+    </div>
+    <div class="cards-grid" id="recommendations-grid">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- ── POPULAR MOVIES SECTION ── -->
+  <section class="section" id="popular">
+    <div class="section-header">
+      <h2 class="section-title"> Most Popular Movies</h2>
+      <p class="section-sub">Top-rated films loved by audiences worldwide</p>
+    </div>
+    <!-- Loading spinner -->
+    <div class="spinner-wrapper" id="popular-spinner">
+      <div class="spinner"></div>
+      <p>Fetching top movies...</p>
+    </div>
+    <div class="cards-grid" id="popular-grid">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- ── MOVIE DETAIL MODAL ── -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal()">
+    <div class="modal" id="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-poster" id="modal-poster"></div>
+      <div class="modal-body">
+        <div class="modal-meta" id="modal-meta"></div>
+        <h2 class="modal-title" id="modal-title"></h2>
+        <p class="modal-overview" id="modal-overview"></p>
+        <div class="modal-tags" id="modal-tags"></div>
+        <button class="recommend-btn" id="modal-recommend-btn">
+          ✨ Get Recommendations
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <p>Built with <span style="color:#a78bfa">♥</span> using Python Flask + scikit-learn TF-IDF + Cosine Similarity</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
